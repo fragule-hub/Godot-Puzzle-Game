@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://81t5c6jq2v8o"]
+
+[ext_resource type="Script" uid="uid://b5i4236lyafgi" path="res://scripts/link/link_block.gd" id="1_lb"]
+[ext_resource type="Shader" uid="uid://ok7clobg34s5" path="res://assets/shader/Faux 3D Perspective Shader from codevogel.gdshader" id="2_faux"]
+
+[sub_resource type="ShaderMaterial" id="1"]
+shader = ExtResource("2_faux")
+shader_parameter/cull_backface = true
+shader_parameter/use_front = true
+shader_parameter/fov = 90.0
+shader_parameter/rot_y_deg = 0.0
+shader_parameter/rot_x_deg = 0.0
+shader_parameter/inset = 0.0
+
+[sub_resource type="RectangleShape2D" id="2"]
+
+[node name="LinkBlock" type="Area2D" unique_id=1946876269]
+script = ExtResource("1_lb")
+
+[node name="DisplaySprite" type="Sprite2D" parent="." unique_id=895299738]
+unique_name_in_owner = true
+material = SubResource("1")
+
+[node name="Shape2D" type="CollisionShape2D" parent="." unique_id=201923180]
+unique_name_in_owner = true
+shape = SubResource("2")

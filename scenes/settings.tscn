@@ -1,0 +1,150 @@
+[gd_scene load_steps=8 format=3 uid="uid://settings"]
+
+[ext_resource type="Script" path="res://scripts/ui/settings_ui.gd" id="1_su"]
+[ext_resource type="StyleBox" path="res://themes/panels/style_panel_bg.tres" id="2_bg"]
+[ext_resource type="StyleBox" path="res://themes/buttons/style_btn_primary.tres" id="3_pri"]
+[ext_resource type="PackedScene" path="res://scenes/components/difficulty_display.tscn" id="4_dd"]
+[ext_resource type="LabelSettings" path="res://themes/text/style_label_title.tres" id="5_title"]
+[ext_resource type="LabelSettings" path="res://themes/text/style_label_medium.tres" id="6_medium"]
+[ext_resource type="StyleBox" path="res://themes/panels/style_card_bg.tres" id="7_card"]
+
+[node name="Settings" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_su")
+
+[node name="BgPanel" type="Panel" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_styles/panel = ExtResource("2_bg")
+
+[node name="CardPanel" type="Panel" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -260.0
+offset_right = 300.0
+offset_bottom = 260.0
+theme_override_styles/panel = ExtResource("7_card")
+
+[node name="Margin" type="MarginContainer" parent="CardPanel"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="VBox" type="VBoxContainer" parent="CardPanel/Margin"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="TitleLabel" type="Label" parent="CardPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "设置"
+horizontal_alignment = 1
+label_settings = ExtResource("5_title")
+
+[node name="SpacerTitle" type="Control" parent="CardPanel/Margin/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 24)
+
+[node name="DiffGroup" type="VBoxContainer" parent="CardPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 1
+
+[node name="DiffLabel" type="Label" parent="CardPanel/Margin/VBox/DiffGroup"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "选择难度"
+horizontal_alignment = 1
+label_settings = ExtResource("6_medium")
+
+[node name="SpacerDiffLabel" type="Control" parent="CardPanel/Margin/VBox/DiffGroup"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 16)
+
+[node name="DifficultyBox" type="HBoxContainer" parent="CardPanel/Margin/VBox/DiffGroup"]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 1
+
+[node name="LowBtn" type="Button" parent="CardPanel/Margin/VBox/DiffGroup/DifficultyBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "简单"
+toggle_mode = true
+theme_override_styles/normal = ExtResource("3_pri")
+theme_override_font_sizes/font_size = 32
+custom_minimum_size = Vector2(150, 60)
+
+[node name="MediumBtn" type="Button" parent="CardPanel/Margin/VBox/DiffGroup/DifficultyBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "中等"
+toggle_mode = true
+button_pressed = true
+theme_override_styles/normal = ExtResource("3_pri")
+theme_override_font_sizes/font_size = 32
+custom_minimum_size = Vector2(150, 60)
+
+[node name="HighBtn" type="Button" parent="CardPanel/Margin/VBox/DiffGroup/DifficultyBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "困难"
+toggle_mode = true
+theme_override_styles/normal = ExtResource("3_pri")
+theme_override_font_sizes/font_size = 32
+custom_minimum_size = Vector2(150, 60)
+
+[node name="SpacerDiff" type="Control" parent="CardPanel/Margin/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 24)
+
+[node name="DifficultyDisplay" parent="CardPanel/Margin/VBox" instance=ExtResource("4_dd")]
+unique_name_in_owner = true
+
+[node name="SpacerAction" type="Control" parent="CardPanel/Margin/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 32)
+
+[node name="ActionBox" type="HBoxContainer" parent="CardPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 1
+
+[node name="BackBtn" type="Button" parent="CardPanel/Margin/VBox/ActionBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "← 返回"
+theme_override_font_sizes/font_size = 32
+custom_minimum_size = Vector2(170, 60)
+
+[node name="SpacerAct" type="Control" parent="CardPanel/Margin/VBox/ActionBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(24, 0)
+
+[node name="StartBtn" type="Button" parent="CardPanel/Margin/VBox/ActionBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "开始游戏"
+theme_override_styles/normal = ExtResource("3_pri")
+theme_override_font_sizes/font_size = 32
+custom_minimum_size = Vector2(220, 64)

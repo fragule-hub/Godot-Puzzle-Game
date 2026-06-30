@@ -1,0 +1,4 @@
+[gd_resource type="StyleBoxFlat" format=3 uid="uid://panel_bg"]
+
+[resource]
+bg_color = Color(0.92549, 0.941176, 0.945098, 1)

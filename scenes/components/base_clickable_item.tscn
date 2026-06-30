@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://base_clickable_item"]
+
+[ext_resource type="Script" path="res://scripts/base/base_clickable_item.gd" id="1_bci"]
+[ext_resource type="Shader" path="res://assets/shader/Faux 3D Perspective Shader from codevogel.gdshader" id="2_shader"]
+
+[sub_resource type="ShaderMaterial" id="1"]
+shader = ExtResource("2_shader")
+shader_parameter/cull_backface = true
+shader_parameter/use_front = true
+shader_parameter/rot_y_deg = -180.0
+
+[sub_resource type="RectangleShape2D" id="2"]
+size = Vector2(100, 144)
+
+[node name="BaseClickableItem" type="Area2D"]
+script = ExtResource("1_bci")
+
+[node name="DisplaySprite" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+centered = true
+material = SubResource("1")
+
+[node name="Shape2D" type="CollisionShape2D" parent="."]
+unique_name_in_owner = true
+shape = SubResource("2")
