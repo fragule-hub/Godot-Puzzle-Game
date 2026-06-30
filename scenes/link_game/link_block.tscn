@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://81t5c6jq2v8o"]
 
-[ext_resource type="Script" uid="uid://b5i4236lyafgi" path="res://scripts/link/link_block.gd" id="1_lb"]
+[ext_resource type="Script" uid="uid://b5i4236lyafgi" path="res://scenes/link_game/link_block.gd" id="1_lb"]
 [ext_resource type="Shader" uid="uid://ok7clobg34s5" path="res://assets/shader/Faux 3D Perspective Shader from codevogel.gdshader" id="2_faux"]
 
 [sub_resource type="ShaderMaterial" id="1"]

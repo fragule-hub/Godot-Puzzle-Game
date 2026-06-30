@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://selection_border"]
 
-[ext_resource type="Script" path="res://scripts/ui/selection_border.gd" id="1_sb"]
+[ext_resource type="Script" path="res://scenes/components/selection_border/selection_border.gd" id="1_sb"]
 [ext_resource type="StyleBox" path="res://themes/panels/style_selection_border.tres" id="2_style"]
 
 [node name="SelectionBorder" type="Panel"]

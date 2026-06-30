@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cgclh7747muyj"]
 
-[ext_resource type="Script" uid="uid://dkyvied1wc100" path="res://scripts/ui/game_hud.gd" id="1_mqx5c"]
+[ext_resource type="Script" uid="uid://dkyvied1wc100" path="res://scenes/components/game_hud/game_hud.gd" id="1_mqx5c"]
 [ext_resource type="StyleBox" uid="uid://dtsd0c6f1fooq" path="res://themes/panels/style_hud_bar.tres" id="2_hud"]
 
 [node name="GameHUD" type="PanelContainer" unique_id=696934043]

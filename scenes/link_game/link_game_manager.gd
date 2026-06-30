@@ -45,7 +45,7 @@ func setup_board() -> void:
 	var idx: int = 0
 	for row in range(1, grid_rows - 1):
 		for col in range(1, grid_columns - 1):
-			var block: LinkBlock = preload("res://scenes/components/link_block.tscn").instantiate()
+			var block: LinkBlock = preload("res://scenes/link_game/link_block.tscn").instantiate()
 			var entry: Dictionary = blocks[idx]
 			block.setup(entry.id, entry.path, card_size)
 			block.grid_pos = Vector2i(col, row)
@@ -176,7 +176,7 @@ func _ready() -> void:
 	selection_changed.connect(border.attach_to)
 
 	var hud: GameHUD = %GameHUD
-	hud.back_pressed.connect(func() -> void: get_tree().change_scene_to_file("res://scenes/main_menu.tscn"))
+	hud.back_pressed.connect(func() -> void: get_tree().change_scene_to_file("res://scenes/main_menu/main_menu.tscn"))
 	hud.restart_pressed.connect(func() -> void: start_game(difficulty))
 	hud.hint_pressed.connect(_on_hint_pressed)
 	hud.shuffle_pressed.connect(_on_shuffle_pressed)

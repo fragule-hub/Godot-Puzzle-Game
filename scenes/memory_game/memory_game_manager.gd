@@ -34,7 +34,7 @@ func setup_board() -> void:
 		return
 	board_origin = _calc_board_origin(card_size, GameSettings.CARD_SPACING, grid_columns, grid_rows)
 	for i in range(grid_rows * grid_columns):
-		var card: MemoryCard = preload("res://scenes/components/memory_card.tscn").instantiate()
+		var card: MemoryCard = preload("res://scenes/memory_game/memory_card.tscn").instantiate()
 		var entry: Dictionary = pairs[i]
 		card.setup(entry.id, entry.path, card_size)
 		card.grid_pos = Vector2i(i % grid_columns, int(i / float(grid_columns)))
@@ -111,7 +111,7 @@ func _ready() -> void:
 	selection_changed.connect(border.attach_to)
 
 	var hud: GameHUD = %GameHUD
-	hud.back_pressed.connect(func() -> void: get_tree().change_scene_to_file("res://scenes/main_menu.tscn"))
+	hud.back_pressed.connect(func() -> void: get_tree().change_scene_to_file("res://scenes/main_menu/main_menu.tscn"))
 	hud.restart_pressed.connect(func() -> void: start_game(difficulty))
 
 	start_game(GameSettings.current_difficulty)

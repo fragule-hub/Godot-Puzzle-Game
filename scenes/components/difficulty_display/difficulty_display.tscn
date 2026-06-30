@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://difficulty_display"]
 
-[ext_resource type="Script" path="res://scripts/ui/difficulty_display.gd" id="1_dd"]
+[ext_resource type="Script" path="res://scenes/components/difficulty_display/difficulty_display.gd" id="1_dd"]
 [ext_resource type="LabelSettings" path="res://themes/text/style_label_body.tres" id="2_body"]
 
 [node name="DifficultyDisplay" type="Control"]

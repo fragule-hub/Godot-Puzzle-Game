@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3 uid="uid://main_menu"]
 
-[ext_resource type="Script" path="res://scripts/ui/main_menu_ui.gd" id="1_mm"]
+[ext_resource type="Script" path="res://scenes/main_menu/main_menu_ui.gd" id="1_mm"]
 [ext_resource type="StyleBox" path="res://themes/panels/style_panel_bg.tres" id="2_bg"]
 [ext_resource type="StyleBox" path="res://themes/buttons/style_btn_primary.tres" id="3_pri"]
 [ext_resource type="LabelSettings" path="res://themes/text/style_label_title.tres" id="4_title"]
