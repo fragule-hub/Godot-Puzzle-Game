@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://path_line"]
 
-[ext_resource type="Script" path="res://scenes/link_game/path_line.gd" id="1_pl"]
+[ext_resource type="Script" path="res://scenes/link_game/path_line/path_line.gd" id="1_pl"]
 
 [node name="PathLine" type="Line2D"]
 script = ExtResource("1_pl")

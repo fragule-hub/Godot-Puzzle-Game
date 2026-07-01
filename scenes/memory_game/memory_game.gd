@@ -1,5 +1,5 @@
-class_name MemoryGameManager
-extends BaseGameManager
+class_name MemoryGame
+extends BaseGame
 
 var first_card: MemoryCard = null
 var pending_pairs: Array[Dictionary] = []  # [{card1: MemoryCard, card2: MemoryCard}] — 等待翻回的牌对
@@ -25,7 +25,7 @@ func start_game(new_difficulty: GameSettings.Difficulty) -> void:
 	is_game_active = true
 	clear_board()
 	setup_board()
-	%GameHUD.set_status("配对: 0/%d" % total_pairs)
+	game_hud.set_status("配对: 0/%d" % total_pairs)
 
 func setup_board() -> void:
 	card_size = GameSettings.get_card_size(difficulty)
@@ -34,7 +34,7 @@ func setup_board() -> void:
 		return
 	board_origin = _calc_board_origin(card_size, GameSettings.CARD_SPACING, grid_columns, grid_rows)
 	for i in range(grid_rows * grid_columns):
-		var card: MemoryCard = preload("res://scenes/memory_game/memory_card.tscn").instantiate()
+		var card: MemoryCard = preload("res://scenes/clickable/memory_card.tscn").instantiate()
 		var entry: Dictionary = pairs[i]
 		card.setup(entry.id, entry.path, card_size)
 		card.grid_pos = Vector2i(i % grid_columns, int(i / float(grid_columns)))
@@ -78,7 +78,7 @@ func _check_match(card1: MemoryCard, card2: MemoryCard) -> void:
 		card1.set_matched()
 		card2.set_matched()
 		matched_pairs += 1
-		%GameHUD.set_status("配对: %d/%d" % [matched_pairs, total_pairs])
+		game_hud.set_status("配对: %d/%d" % [matched_pairs, total_pairs])
 		selection_changed.emit(null)
 		if matched_pairs == total_pairs:
 			game_won.emit()
@@ -107,11 +107,9 @@ func _grid_to_world(grid_pos: Vector2i, cell_size: Vector2, spacing: float) -> V
 	)
 
 func _ready() -> void:
-	var border: SelectionBorder = %SelectionBorder
-	selection_changed.connect(border.attach_to)
+	selection_changed.connect(selection_border.attach_to)
 
-	var hud: GameHUD = %GameHUD
-	hud.back_pressed.connect(func() -> void: get_tree().change_scene_to_file("res://scenes/main_menu/main_menu.tscn"))
-	hud.restart_pressed.connect(func() -> void: start_game(difficulty))
+	game_hud.back_pressed.connect(func() -> void: get_tree().change_scene_to_file("res://scenes/main_menu/main_menu.tscn"))
+	game_hud.restart_pressed.connect(func() -> void: start_game(difficulty))
 
 	start_game(GameSettings.current_difficulty)

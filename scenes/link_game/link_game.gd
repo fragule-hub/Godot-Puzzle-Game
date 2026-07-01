@@ -1,10 +1,12 @@
-class_name LinkGameManager
-extends BaseGameManager
+class_name LinkGame
+extends BaseGame
 
 var selected_block: LinkBlock = null
 var grid: Array[Array] = []
-# ⚠️ 命名统一为 grid_columns/grid_rows，与 BaseGameManager 字段一致
+# 命名统一为 grid_columns/grid_rows，与 BaseGame 字段一致
 var remaining_blocks: int = 0
+
+@onready var path_line: PathLine = %PathLine
 
 @warning_ignore("unused_signal")
 signal blocks_removed(block1: LinkBlock, block2: LinkBlock)
@@ -28,7 +30,7 @@ func start_game(new_difficulty: GameSettings.Difficulty) -> void:
 	remaining_blocks = 0
 	clear_board()
 	setup_board()
-	%GameHUD.set_status("剩余: %d" % remaining_blocks)
+	game_hud.set_status("剩余: %d" % remaining_blocks)
 
 func setup_board() -> void:
 	card_size = GameSettings.get_block_size(difficulty)
@@ -36,8 +38,8 @@ func setup_board() -> void:
 	var types: int = params.types
 	var inner_count: int = (grid_rows - 2) * (grid_columns - 2)
 	var per_type: int = int(inner_count / float(types))
-	assert(inner_count % types == 0, "LinkGameManager: inner_count must be divisible by types")
-	assert(per_type % 2 == 0, "LinkGameManager: per_type must be even for pairing")
+	assert(inner_count % types == 0, "LinkGame: inner_count must be divisible by types")
+	assert(per_type % 2 == 0, "LinkGame: per_type must be even for pairing")
 
 	# AssetLoader 返回的 Dictionary 已把 (path, id) 绑定并整体 shuffle 过位置
 	var blocks: Array[Dictionary] = AssetLoader.get_emoji_blocks(types, per_type)
@@ -45,7 +47,7 @@ func setup_board() -> void:
 	var idx: int = 0
 	for row in range(1, grid_rows - 1):
 		for col in range(1, grid_columns - 1):
-			var block: LinkBlock = preload("res://scenes/link_game/link_block.tscn").instantiate()
+			var block: LinkBlock = preload("res://scenes/clickable/link_block.tscn").instantiate()
 			var entry: Dictionary = blocks[idx]
 			block.setup(entry.id, entry.path, card_size)
 			block.grid_pos = Vector2i(col, row)
@@ -76,11 +78,11 @@ func _on_item_clicked(item: BaseClickableItem) -> void:
 			if not path.is_empty():
 				selected_block.remove_animation()
 				block.remove_animation()
-				%PathLine.draw_path(path, card_size, board_origin, GameSettings.BLOCK_SPACING)
+				path_line.draw_path(path, card_size, board_origin, GameSettings.BLOCK_SPACING)
 				grid[selected_block.grid_pos.y][selected_block.grid_pos.x] = null
 				grid[block.grid_pos.y][block.grid_pos.x] = null
 				remaining_blocks -= 2
-				%GameHUD.set_status("剩余: %d" % remaining_blocks)
+				game_hud.set_status("剩余: %d" % remaining_blocks)
 				selection_changed.emit(null)
 				if remaining_blocks == 0:
 					game_won.emit()
@@ -169,18 +171,16 @@ func _on_shuffle_pressed() -> void:
 func _on_no_valid_moves() -> void:
 	shuffle_board()
 	if check_no_moves():
-		%GameHUD.set_status("已无解，请重启本局")
+		game_hud.set_status("已无解，请重启本局")
 
 func _ready() -> void:
-	var border: SelectionBorder = %SelectionBorder
-	selection_changed.connect(border.attach_to)
+	selection_changed.connect(selection_border.attach_to)
 
-	var hud: GameHUD = %GameHUD
-	hud.back_pressed.connect(func() -> void: get_tree().change_scene_to_file("res://scenes/main_menu/main_menu.tscn"))
-	hud.restart_pressed.connect(func() -> void: start_game(difficulty))
-	hud.hint_pressed.connect(_on_hint_pressed)
-	hud.shuffle_pressed.connect(_on_shuffle_pressed)
-	hud.show_link_buttons(true, true)
+	game_hud.back_pressed.connect(func() -> void: get_tree().change_scene_to_file("res://scenes/main_menu/main_menu.tscn"))
+	game_hud.restart_pressed.connect(func() -> void: start_game(difficulty))
+	game_hud.hint_pressed.connect(_on_hint_pressed)
+	game_hud.shuffle_pressed.connect(_on_shuffle_pressed)
+	game_hud.show_link_buttons(true, true)
 
 	no_valid_moves.connect(_on_no_valid_moves)
 

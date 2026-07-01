@@ -1,25 +1,7 @@
-[gd_scene format=3 uid="uid://cpgaxtjj0hmn0"]
+[gd_scene format=3 uid="uid://qjgi15u873c2"]
 
-[ext_resource type="PackedScene" path="res://scenes/components/game_hud/game_hud.tscn" id="1_hud"]
-[ext_resource type="PackedScene" path="res://scenes/components/selection_border/selection_border.tscn" id="2_border"]
-[ext_resource type="Script" uid="uid://dgu20a4r5ava7" path="res://scenes/memory_game/memory_game_manager.gd" id="3_mgm"]
+[ext_resource type="PackedScene" uid="uid://b3vyulbkv76o0" path="res://scenes/base_game/base_game.tscn" id="1_pmq4w"]
+[ext_resource type="Script" uid="uid://dgu20a4r5ava7" path="res://scenes/memory_game/memory_game.gd" id="3_mgm"]
 
-[node name="MemoryGame" type="Node2D" unique_id=1657708487]
-
-[node name="GameBoard" type="Node2D" parent="." unique_id=732407055]
-unique_name_in_owner = true
-
-[node name="SelectionBorder" parent="GameBoard" unique_id=62162227 instance=ExtResource("2_border")]
-unique_name_in_owner = true
-
-[node name="HUDLayer" type="CanvasLayer" parent="." unique_id=1907245402]
-
-[node name="GameHUD" parent="HUDLayer" unique_id=706738003 instance=ExtResource("1_hud")]
-unique_name_in_owner = true
-layout_mode = 3
-anchors_preset = 10
-
-[node name="GameManager" type="Node" parent="." unique_id=24431388 node_paths=PackedStringArray("game_board")]
-unique_name_in_owner = true
+[node name="MemoryGame" unique_id=1777079196 instance=ExtResource("1_pmq4w")]
 script = ExtResource("3_mgm")
-game_board = NodePath("../GameBoard")

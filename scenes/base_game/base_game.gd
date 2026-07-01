@@ -1,5 +1,5 @@
-class_name BaseGameManager
-extends Node
+class_name BaseGame
+extends Node2D
 
 @warning_ignore("unused_signal")
 signal game_won()
@@ -7,7 +7,9 @@ signal game_won()
 signal move_made()
 signal selection_changed(item: BaseClickableItem)
 
-@export var game_board: Node2D
+@onready var game_board: Node2D = %GameBoard
+@onready var game_hud: GameHUD = %GameHUD
+@onready var selection_border: SelectionBorder = %SelectionBorder
 
 # ⚠️ 类型必须与 GameSettings.Difficulty 枚举一致，不能用字符串"中"
 var difficulty: GameSettings.Difficulty = GameSettings.Difficulty.MEDIUM

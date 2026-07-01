@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://b3vyulbkv76o0"]
+
+[ext_resource type="Script" uid="uid://bba1xal5x028g" path="res://scenes/base_game/base_game.gd" id="1_base"]
+[ext_resource type="PackedScene" uid="uid://cgclh7747muyj" path="res://scenes/components/game_hud/game_hud.tscn" id="2_hud"]
+[ext_resource type="PackedScene" path="res://scenes/components/selection_border/selection_border.tscn" id="3_border"]
+
+[node name="BaseGame" type="Node2D" unique_id=1777079196]
+script = ExtResource("1_base")
+
+[node name="GameBoard" type="Node2D" parent="." unique_id=1716594002]
+unique_name_in_owner = true
+
+[node name="SelectionBorder" parent="GameBoard" unique_id=1081384017 instance=ExtResource("3_border")]
+unique_name_in_owner = true
+
+[node name="HUDLayer" type="CanvasLayer" parent="." unique_id=48179705]
+
+[node name="GameHUD" parent="HUDLayer" unique_id=1835392795 instance=ExtResource("2_hud")]
+unique_name_in_owner = true
+offset_bottom = 31.0
+grow_horizontal = 2

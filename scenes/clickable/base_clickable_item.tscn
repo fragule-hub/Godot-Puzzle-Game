@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://base_clickable_item"]
 
-[ext_resource type="Script" path="res://scenes/components/base_clickable_item/base_clickable_item.gd" id="1_bci"]
+[ext_resource type="Script" path="res://scenes/clickable/base_clickable_item.gd" id="1_bci"]
 [ext_resource type="Shader" path="res://assets/shader/Faux 3D Perspective Shader from codevogel.gdshader" id="2_shader"]
 
 [sub_resource type="ShaderMaterial" id="1"]
