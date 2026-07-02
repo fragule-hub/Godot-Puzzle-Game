@@ -23,6 +23,9 @@ buses/default_bus_layout="uid://b2h6fd6dixwts"
 
 MCPGameBridge="res://addons/godot_mcp/game_bridge/mcp_game_bridge.gd"
 GameSettings="*res://autoload/game_settings.gd"
+AudioManager="*res://autoload/audio_manager.gd"
+SceneManager="*res://autoload/scene_manager.gd"
+SettingsPanel="res://scenes/settings_panel/settings_panel.tscn"
 
 [display]
 

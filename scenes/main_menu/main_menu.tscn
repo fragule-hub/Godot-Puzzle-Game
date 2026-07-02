@@ -11,6 +11,8 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_mm")
 
 [node name="BgPanel" type="Panel" parent="." unique_id=2030121601]
@@ -23,7 +25,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = ExtResource("2_bg")
 
-[node name="CardPanel" type="Panel" parent="." unique_id=1097472688]
+[node name="CardPanel" type="PanelContainer" parent="." unique_id=1809378951]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 8
@@ -34,19 +36,14 @@ anchor_bottom = 0.5
 offset_left = -250.0
 offset_top = -220.0
 offset_right = 250.0
-offset_bottom = 220.0
+offset_bottom = 398.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = ExtResource("5_card")
 
 [node name="Margin" type="MarginContainer" parent="CardPanel" unique_id=1091602706]
 unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+layout_mode = 2
 theme_override_constants/margin_left = 40
 theme_override_constants/margin_top = 40
 theme_override_constants/margin_right = 40
@@ -97,3 +94,14 @@ custom_minimum_size = Vector2(340, 64)
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "退出"
+
+[node name="SpacerCredits" type="Control" parent="CardPanel/Margin/VBox" unique_id=2134433520]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+
+[node name="CreditsBtn" type="Button" parent="CardPanel/Margin/VBox" unique_id=308244734]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(340, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "制作团队"

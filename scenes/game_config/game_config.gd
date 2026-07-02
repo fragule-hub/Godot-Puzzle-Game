@@ -17,7 +17,7 @@ func _ready() -> void:
 	low_btn.pressed.connect(func() -> void: _set_difficulty(GameSettings.Difficulty.LOW))
 	medium_btn.pressed.connect(func() -> void: _set_difficulty(GameSettings.Difficulty.MEDIUM))
 	high_btn.pressed.connect(func() -> void: _set_difficulty(GameSettings.Difficulty.HIGH))
-	%BackBtn.pressed.connect(func() -> void: get_tree().change_scene_to_file("res://scenes/main_menu/main_menu.tscn"))
+	%BackBtn.pressed.connect(func() -> void: SceneManager.switch_to_main_menu())
 	start_btn.pressed.connect(_on_start)
 
 func _set_difficulty(d: GameSettings.Difficulty) -> void:
@@ -34,6 +34,6 @@ func _refresh_ui() -> void:
 func _on_start() -> void:
 	match GameSettings.current_game_type:
 		GameSettings.GameType.MEMORY:
-			get_tree().change_scene_to_file("res://scenes/memory_game/memory_game.tscn")
+			SceneManager.switch_to_game()
 		GameSettings.GameType.LINK:
-			get_tree().change_scene_to_file("res://scenes/link_game/link_game.tscn")
+			SceneManager.switch_to_game()

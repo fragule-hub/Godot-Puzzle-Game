@@ -75,6 +75,7 @@ func _on_item_clicked(item: BaseClickableItem) -> void:
 
 func _check_match(card1: MemoryCard, card2: MemoryCard) -> void:
 	if card1.item_id == card2.item_id:
+		AudioManager.play_se(AudioManager.SE_SUCCESS)
 		card1.set_matched()
 		card2.set_matched()
 		matched_pairs += 1
@@ -83,6 +84,7 @@ func _check_match(card1: MemoryCard, card2: MemoryCard) -> void:
 		if matched_pairs == total_pairs:
 			game_won.emit()
 	else:
+		AudioManager.play_se(AudioManager.SE_FAIL)
 		# 不匹配：加入待翻回列表，1 秒后翻回
 		var pair: Dictionary = {card1=card1, card2=card2}
 		pending_pairs.append(pair)
@@ -109,7 +111,7 @@ func _grid_to_world(grid_pos: Vector2i, cell_size: Vector2, spacing: float) -> V
 func _ready() -> void:
 	selection_changed.connect(selection_border.attach_to)
 
-	game_hud.back_pressed.connect(func() -> void: get_tree().change_scene_to_file("res://scenes/main_menu/main_menu.tscn"))
+	game_hud.back_pressed.connect(func() -> void: SceneManager.switch_to_main_menu())
 	game_hud.restart_pressed.connect(func() -> void: start_game(difficulty))
 
 	start_game(GameSettings.current_difficulty)

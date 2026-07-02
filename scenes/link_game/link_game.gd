@@ -76,6 +76,7 @@ func _on_item_clicked(item: BaseClickableItem) -> void:
 		if block.item_id == selected_block.item_id:
 			var path: Array = LinkPathFinder.find_path(grid, selected_block.grid_pos, block.grid_pos)
 			if not path.is_empty():
+				AudioManager.play_se(AudioManager.SE_SUCCESS)
 				selected_block.remove_animation()
 				block.remove_animation()
 				path_line.draw_path(path, card_size, board_origin, GameSettings.BLOCK_SPACING)
@@ -176,7 +177,7 @@ func _on_no_valid_moves() -> void:
 func _ready() -> void:
 	selection_changed.connect(selection_border.attach_to)
 
-	game_hud.back_pressed.connect(func() -> void: get_tree().change_scene_to_file("res://scenes/main_menu/main_menu.tscn"))
+	game_hud.back_pressed.connect(func() -> void: SceneManager.switch_to_main_menu())
 	game_hud.restart_pressed.connect(func() -> void: start_game(difficulty))
 	game_hud.hint_pressed.connect(_on_hint_pressed)
 	game_hud.shuffle_pressed.connect(_on_shuffle_pressed)

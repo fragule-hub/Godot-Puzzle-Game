@@ -91,6 +91,7 @@ func flip_to_front() -> void:
 		is_face_up = true
 		if not is_matched:
 			enable_input()
+		_restore_hover_state()      # ★ 安全兜底
 		flipped.emit()
 	)
 
@@ -128,15 +129,22 @@ func flip_to_back() -> void:
 	_flip_tween.chain().tween_callback(func() -> void:
 		is_face_up = false
 		enable_input()
+		_restore_hover_state()      # ★ 安全兜底
 		flipped.emit()
 	)
 
 func set_matched() -> void:
 	is_matched = true
 	disable_input()
+	_kill_scale_tween()
 	var tween: Tween = create_tween()
-	tween.tween_property(self, "modulate:a", 0.0, 0.3)
-	tween.tween_callback(queue_free)
+	# 缩小 (0.08s)
+	tween.tween_property(self, "scale", Vector2(0.85, 0.85), 0.08)
+	# 放大 + 淡出并行 (0.35s)
+	tween.chain().set_parallel(true)
+	tween.tween_property(self, "scale", Vector2(1.15, 1.15), 0.35)
+	tween.tween_property(self, "modulate:a", 0.0, 0.35).set_ease(Tween.EASE_OUT)
+	tween.chain().tween_callback(queue_free)
 
 func reset_card() -> void:
 	is_face_up = false
@@ -149,6 +157,8 @@ func reset_card() -> void:
 		back_spr.visible = true
 	_set_front_rot_y(-180.0)
 	_set_back_rot_y(0.0)
+	_kill_scale_tween()
+	scale = Vector2.ONE
 	modulate.a = 1.0
 	enable_input()
 

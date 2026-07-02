@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://bpdvpgt727x63"]
+
+[ext_resource type="Script" uid="uid://deapuignaauyf" path="res://scenes/credits/credits_panel.gd" id="1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+bg_color = Color(0.12, 0.12, 0.12, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="CreditsPanel" type="Control" unique_id=226121791]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1")
+
+[node name="MaskColorRect" type="ColorRect" parent="." unique_id=2087305577]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 1
+color = Color(0, 0, 0, 0.5)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=170752086]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="CenterContainer" unique_id=1454187549]
+custom_minimum_size = Vector2(500, 400)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/Panel" unique_id=905790179]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/Panel/VBoxContainer" unique_id=1413417093]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "制作团队"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="CenterContainer/Panel/VBoxContainer" unique_id=2134005387]
+layout_mode = 2
+
+[node name="InfoVBox" type="VBoxContainer" parent="CenterContainer/Panel/VBoxContainer" unique_id=75484713]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="DesignLabel" type="Label" parent="CenterContainer/Panel/VBoxContainer/InfoVBox" unique_id=645706305]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "游戏设计：Han"
+
+[node name="ProgramLabel" type="Label" parent="CenterContainer/Panel/VBoxContainer/InfoVBox" unique_id=287455450]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "程序：Han"
+
+[node name="ArtLabel" type="Label" parent="CenterContainer/Panel/VBoxContainer/InfoVBox" unique_id=1480151942]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "美术：待补充"
+
+[node name="MusicLabel" type="Label" parent="CenterContainer/Panel/VBoxContainer/InfoVBox" unique_id=739394681]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "音乐音效：待补充"
+
+[node name="SpecialThanks" type="Label" parent="CenterContainer/Panel/VBoxContainer/InfoVBox" unique_id=312316757]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "特别鸣谢：Godot Engine"
+
+[node name="Spacer" type="Control" parent="CenterContainer/Panel/VBoxContainer" unique_id=1429237828]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="CloseBtn" type="Button" parent="CenterContainer/Panel/VBoxContainer" unique_id=1876630082]
+unique_name_in_owner = true
+layout_mode = 2
+text = "关闭"
