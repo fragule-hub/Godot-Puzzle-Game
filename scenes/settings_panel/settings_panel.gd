@@ -18,10 +18,24 @@ var _current_resolution: Vector2i = Vector2i(1920, 1080)
 
 
 func _ready() -> void:
+	_populate_options()
 	hide()
 	_connect_signals()
 	_load_settings()
 	_apply_saved_settings()
+
+
+func _populate_options() -> void:
+	%WindowModeOption.add_item("全屏", WINDOW_FULLSCREEN)
+	%WindowModeOption.add_item("无边框窗口", WINDOW_BORDERLESS)
+	%WindowModeOption.add_item("窗口", WINDOW_WINDOWED)
+	%WindowModeOption.selected = WINDOW_WINDOWED
+
+	%ResolutionOption.add_item("1280x720", 0)
+	%ResolutionOption.add_item("1600x900", 1)
+	%ResolutionOption.add_item("1920x1080", 2)
+	%ResolutionOption.add_item("2560x1440", 3)
+	%ResolutionOption.selected = 2
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -77,12 +91,21 @@ func _on_window_mode_selected(index: int) -> void:
 		WINDOW_BORDERLESS:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 			DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS, true)
+			_center_window()
 		WINDOW_WINDOWED:
 			DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS, false)
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+			_center_window()
 		_:
 			pass
 	_update_resolution_option_enabled(index)
+
+
+func _center_window() -> void:
+	var screen_size: Vector2i = DisplayServer.screen_get_size()
+	var window_size: Vector2i = DisplayServer.window_get_size()
+	var pos: Vector2i = Vector2i((Vector2(screen_size) - Vector2(window_size)) * 0.5)
+	DisplayServer.window_set_position(pos)
 
 
 func _update_resolution_option_enabled(window_mode: int) -> void:
@@ -117,6 +140,7 @@ func _refresh_display() -> void:
 	var current_scene: String = get_tree().current_scene.scene_file_path
 	%BackToMenuBtn.disabled = (current_scene == "res://scenes/main_menu/main_menu.tscn")
 	%WindowModeOption.selected = _current_window_mode
+	%ResolutionOption.selected = _find_resolution_index(_current_resolution)
 	_update_resolution_option_enabled(_current_window_mode)
 
 
