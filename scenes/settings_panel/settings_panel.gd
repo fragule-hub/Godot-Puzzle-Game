@@ -12,6 +12,17 @@ const RESOLUTIONS: Array[Vector2i] = [
 
 const CONFIG_PATH: String = "user://settings.cfg"
 
+@onready var master_slider: HSlider = %MasterSlider
+@onready var music_slider: HSlider = %MusicSlider
+@onready var se_slider: HSlider = %SESlider
+@onready var master_value: Label = %MasterValue
+@onready var music_value: Label = %MusicValue
+@onready var se_value: Label = %SEValue
+@onready var window_mode_option: OptionButton = %WindowModeOption
+@onready var resolution_option: OptionButton = %ResolutionOption
+@onready var back_to_menu_btn: Button = %BackToMenuBtn
+@onready var quit_btn: Button = %QuitBtn
+
 var _is_visible: bool = false
 var _current_window_mode: int = WINDOW_WINDOWED
 var _current_resolution: Vector2i = Vector2i(1920, 1080)
@@ -26,16 +37,16 @@ func _ready() -> void:
 
 
 func _populate_options() -> void:
-	%WindowModeOption.add_item("全屏", WINDOW_FULLSCREEN)
-	%WindowModeOption.add_item("无边框窗口", WINDOW_BORDERLESS)
-	%WindowModeOption.add_item("窗口", WINDOW_WINDOWED)
-	%WindowModeOption.selected = WINDOW_WINDOWED
+	window_mode_option.add_item("全屏", WINDOW_FULLSCREEN)
+	window_mode_option.add_item("无边框窗口", WINDOW_BORDERLESS)
+	window_mode_option.add_item("窗口", WINDOW_WINDOWED)
+	window_mode_option.selected = WINDOW_WINDOWED
 
-	%ResolutionOption.add_item("1280x720", 0)
-	%ResolutionOption.add_item("1600x900", 1)
-	%ResolutionOption.add_item("1920x1080", 2)
-	%ResolutionOption.add_item("2560x1440", 3)
-	%ResolutionOption.selected = 2
+	resolution_option.add_item("1280x720", 0)
+	resolution_option.add_item("1600x900", 1)
+	resolution_option.add_item("1920x1080", 2)
+	resolution_option.add_item("2560x1440", 3)
+	resolution_option.selected = 2
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -54,13 +65,13 @@ func _toggle() -> void:
 # ── 信号连接 ──────────────────────────────────
 
 func _connect_signals() -> void:
-	%MasterSlider.value_changed.connect(_on_master_slider_changed)
-	%MusicSlider.value_changed.connect(_on_music_slider_changed)
-	%SESlider.value_changed.connect(_on_se_slider_changed)
-	%WindowModeOption.item_selected.connect(_on_window_mode_selected)
-	%ResolutionOption.item_selected.connect(_on_resolution_selected)
-	%BackToMenuBtn.pressed.connect(_on_back_to_menu_pressed)
-	%QuitBtn.pressed.connect(_on_quit_pressed)
+	master_slider.value_changed.connect(_on_master_slider_changed)
+	music_slider.value_changed.connect(_on_music_slider_changed)
+	se_slider.value_changed.connect(_on_se_slider_changed)
+	window_mode_option.item_selected.connect(_on_window_mode_selected)
+	resolution_option.item_selected.connect(_on_resolution_selected)
+	back_to_menu_btn.pressed.connect(_on_back_to_menu_pressed)
+	quit_btn.pressed.connect(_on_quit_pressed)
 
 
 # ── 音量滑块 ──────────────────────────────────
@@ -68,17 +79,17 @@ func _connect_signals() -> void:
 func _on_master_slider_changed(value: float) -> void:
 	var linear: float = value / 100.0
 	AudioManager.set_master_volume(linear)
-	%MasterValue.text = str(int(value)) + "%"
+	master_value.text = str(int(value)) + "%"
 
 func _on_music_slider_changed(value: float) -> void:
 	var linear: float = value / 100.0
 	AudioManager.set_music_volume(linear)
-	%MusicValue.text = str(int(value)) + "%"
+	music_value.text = str(int(value)) + "%"
 
 func _on_se_slider_changed(value: float) -> void:
 	var linear: float = value / 100.0
 	AudioManager.set_se_volume(linear)
-	%SEValue.text = str(int(value)) + "%"
+	se_value.text = str(int(value)) + "%"
 
 
 # ── 窗口模式 ──────────────────────────────────
@@ -109,7 +120,7 @@ func _center_window() -> void:
 
 
 func _update_resolution_option_enabled(window_mode: int) -> void:
-	%ResolutionOption.disabled = (window_mode == WINDOW_FULLSCREEN)
+	resolution_option.disabled = (window_mode == WINDOW_FULLSCREEN)
 
 
 # ── 分辨率 ─────────────────────────────────────
@@ -138,9 +149,9 @@ func _on_quit_pressed() -> void:
 
 func _refresh_display() -> void:
 	var current_scene: String = get_tree().current_scene.scene_file_path
-	%BackToMenuBtn.disabled = (current_scene == "res://scenes/main_menu/main_menu.tscn")
-	%WindowModeOption.selected = _current_window_mode
-	%ResolutionOption.selected = _find_resolution_index(_current_resolution)
+	back_to_menu_btn.disabled = (current_scene == "res://scenes/main_menu/main_menu.tscn")
+	window_mode_option.selected = _current_window_mode
+	resolution_option.selected = _find_resolution_index(_current_resolution)
 	_update_resolution_option_enabled(_current_window_mode)
 
 
@@ -171,11 +182,11 @@ func _load_settings() -> void:
 
 
 func _apply_saved_settings() -> void:
-	%MasterSlider.value = AudioManager.get_master_volume() * 100.0
-	%MusicSlider.value = AudioManager.get_music_volume() * 100.0
-	%SESlider.value = AudioManager.get_se_volume() * 100.0
-	%WindowModeOption.selected = _current_window_mode
-	%ResolutionOption.selected = _find_resolution_index(_current_resolution)
+	master_slider.value = AudioManager.get_master_volume() * 100.0
+	music_slider.value = AudioManager.get_music_volume() * 100.0
+	se_slider.value = AudioManager.get_se_volume() * 100.0
+	window_mode_option.selected = _current_window_mode
+	resolution_option.selected = _find_resolution_index(_current_resolution)
 	_update_resolution_option_enabled(_current_window_mode)
 	_on_window_mode_selected(_current_window_mode)
 	if _current_window_mode != WINDOW_FULLSCREEN:

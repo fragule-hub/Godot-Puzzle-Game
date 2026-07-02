@@ -7,6 +7,7 @@ extends Control
 @onready var high_btn: Button = %HighBtn
 @onready var difficulty_display: DifficultyDisplay = %DifficultyDisplay
 @onready var start_btn: Button = %StartBtn
+@onready var back_btn: Button = %BackBtn
 
 func _ready() -> void:
 	if GameSettings.current_game_type == GameSettings.GameType.MEMORY:
@@ -17,7 +18,7 @@ func _ready() -> void:
 	low_btn.pressed.connect(func() -> void: _set_difficulty(GameSettings.Difficulty.LOW))
 	medium_btn.pressed.connect(func() -> void: _set_difficulty(GameSettings.Difficulty.MEDIUM))
 	high_btn.pressed.connect(func() -> void: _set_difficulty(GameSettings.Difficulty.HIGH))
-	%BackBtn.pressed.connect(func() -> void: SceneManager.switch_to_main_menu())
+	back_btn.pressed.connect(func() -> void: SceneManager.switch_to_main_menu())
 	start_btn.pressed.connect(_on_start)
 
 func _set_difficulty(d: GameSettings.Difficulty) -> void:
