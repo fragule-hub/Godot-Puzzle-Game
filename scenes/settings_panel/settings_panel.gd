@@ -121,7 +121,7 @@ func _center_window() -> void:
 
 
 func _update_resolution_option_enabled(window_mode: int) -> void:
-	resolution_option.disabled = (window_mode == WINDOW_FULLSCREEN)
+	resolution_option.disabled = (window_mode != WINDOW_WINDOWED)
 
 
 # ── 分辨率 ─────────────────────────────────────
@@ -134,8 +134,14 @@ func _on_resolution_selected(index: int) -> void:
 	_center_window()
 
 
-func _update_resolution_option_enabled(window_mode: int) -> void:
-	resolution_option.disabled = (window_mode != WINDOW_WINDOWED)
+# ── 显示同步 ──────────────────────────────────
+
+func _refresh_display() -> void:
+	var current_scene: String = get_tree().current_scene.scene_file_path
+	back_to_menu_btn.disabled = (current_scene == "res://scenes/main_menu/main_menu.tscn")
+	window_mode_option.selected = _current_window_mode
+	resolution_option.selected = _find_resolution_index(_current_resolution)
+	_update_resolution_option_enabled(_current_window_mode)
 
 
 # ── 返回主界面 / 退出 ────────────────────────
@@ -153,14 +159,6 @@ func _on_back_to_menu_pressed() -> void:
 func _on_quit_pressed() -> void:
 	_save_settings()
 	get_tree().quit()
-
-
-func _refresh_display() -> void:
-	var current_scene: String = get_tree().current_scene.scene_file_path
-	back_to_menu_btn.disabled = (current_scene == "res://scenes/main_menu/main_menu.tscn")
-	window_mode_option.selected = _current_window_mode
-	resolution_option.selected = _find_resolution_index(_current_resolution)
-	_update_resolution_option_enabled(_current_window_mode)
 
 
 # ── 配置持久化 ────────────────────────────────
