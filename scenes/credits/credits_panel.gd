@@ -10,6 +10,16 @@ func _ready() -> void:
 		if event is InputEventMouseButton and event.pressed:
 			_on_close()
 	)
+	_connect_urls()
+
+
+func _connect_urls() -> void:
+	for label in find_children("*", "RichTextLabel", true, false):
+		label.meta_clicked.connect(_on_url_clicked)
+
+
+func _on_url_clicked(url: String) -> void:
+	OS.shell_open(url)
 
 func _on_close() -> void:
 	queue_free()

@@ -22,6 +22,7 @@ const CONFIG_PATH: String = "user://settings.cfg"
 @onready var resolution_option: OptionButton = %ResolutionOption
 @onready var back_to_menu_btn: Button = %BackToMenuBtn
 @onready var quit_btn: Button = %QuitBtn
+@onready var close_btn: Button = %CloseBtn
 
 var _is_visible: bool = false
 var _current_window_mode: int = WINDOW_WINDOWED
@@ -36,23 +37,30 @@ func _ready() -> void:
 	_apply_saved_settings()
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		_save_settings()
+
+
 func _populate_options() -> void:
 	window_mode_option.add_item("全屏", WINDOW_FULLSCREEN)
 	window_mode_option.add_item("无边框窗口", WINDOW_BORDERLESS)
 	window_mode_option.add_item("窗口", WINDOW_WINDOWED)
 	window_mode_option.selected = WINDOW_WINDOWED
 
-	resolution_option.add_item("1280x720", 0)
-	resolution_option.add_item("1600x900", 1)
-	resolution_option.add_item("1920x1080", 2)
-	resolution_option.add_item("2560x1440", 3)
+	resolution_option.add_item("1280x720")
+	resolution_option.add_item("1600x900")
+	resolution_option.add_item("1920x1080")
+	resolution_option.add_item("2560x1440")
 	resolution_option.selected = 2
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
+		var was_visible: bool = visible
 		_toggle()
-		get_viewport().set_input_as_handled()
+		if was_visible:
+			get_viewport().set_input_as_handled()
 
 
 func _toggle() -> void:
@@ -60,6 +68,12 @@ func _toggle() -> void:
 	visible = _is_visible
 	if _is_visible:
 		_refresh_display()
+
+
+func open() -> void:
+	_is_visible = true
+	visible = true
+	_refresh_display()
 
 
 # ── 信号连接 ──────────────────────────────────
@@ -72,6 +86,7 @@ func _connect_signals() -> void:
 	resolution_option.item_selected.connect(_on_resolution_selected)
 	back_to_menu_btn.pressed.connect(_on_back_to_menu_pressed)
 	quit_btn.pressed.connect(_on_quit_pressed)
+	close_btn.pressed.connect(_on_close_pressed)
 
 
 # ── 音量滑块 ──────────────────────────────────
@@ -80,16 +95,19 @@ func _on_master_slider_changed(value: float) -> void:
 	var linear: float = value / 100.0
 	AudioManager.set_master_volume(linear)
 	master_value.text = str(int(value)) + "%"
+	_save_settings()
 
 func _on_music_slider_changed(value: float) -> void:
 	var linear: float = value / 100.0
 	AudioManager.set_music_volume(linear)
 	music_value.text = str(int(value)) + "%"
+	_save_settings()
 
 func _on_se_slider_changed(value: float) -> void:
 	var linear: float = value / 100.0
 	AudioManager.set_se_volume(linear)
 	se_value.text = str(int(value)) + "%"
+	_save_settings()
 
 
 # ── 窗口模式 ──────────────────────────────────
@@ -98,26 +116,23 @@ func _on_window_mode_selected(index: int) -> void:
 	_current_window_mode = index
 	match index:
 		WINDOW_FULLSCREEN:
+			DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS, false)
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 		WINDOW_BORDERLESS:
-			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+			var screen: int = DisplayServer.window_get_current_screen()
 			DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS, true)
-			DisplayServer.window_set_size(DisplayServer.screen_get_size())
-			DisplayServer.window_set_position(Vector2i(0, 0))
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+			DisplayServer.window_set_size(DisplayServer.screen_get_size(screen))
+			DisplayServer.window_set_position(DisplayServer.screen_get_position(screen))
 		WINDOW_WINDOWED:
 			DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS, false)
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
-			_center_window()
+			DisplayServer.window_set_size(_current_resolution)
+			# 不设置窗口位置，让 OS 自行处理。
 		_:
 			pass
 	_update_resolution_option_enabled(index)
-
-
-func _center_window() -> void:
-	var screen_size: Vector2i = DisplayServer.screen_get_size()
-	var window_size: Vector2i = DisplayServer.window_get_size()
-	var pos: Vector2i = Vector2i((Vector2(screen_size) - Vector2(window_size)) * 0.5)
-	DisplayServer.window_set_position(pos)
+	_save_settings()
 
 
 func _update_resolution_option_enabled(window_mode: int) -> void:
@@ -131,7 +146,7 @@ func _on_resolution_selected(index: int) -> void:
 		return
 	_current_resolution = RESOLUTIONS[index]
 	DisplayServer.window_set_size(_current_resolution)
-	_center_window()
+	_save_settings()
 
 
 # ── 显示同步 ──────────────────────────────────
@@ -144,7 +159,7 @@ func _refresh_display() -> void:
 	_update_resolution_option_enabled(_current_window_mode)
 
 
-# ── 返回主界面 / 退出 ────────────────────────
+# ── 返回主界面 / 退出 / 关闭 ──────────────────
 
 func _on_back_to_menu_pressed() -> void:
 	var current_scene: String = get_tree().current_scene.scene_file_path
@@ -159,6 +174,11 @@ func _on_back_to_menu_pressed() -> void:
 func _on_quit_pressed() -> void:
 	_save_settings()
 	get_tree().quit()
+
+
+func _on_close_pressed() -> void:
+	hide()
+	_is_visible = false
 
 
 # ── 配置持久化 ────────────────────────────────
@@ -182,22 +202,26 @@ func _load_settings() -> void:
 	AudioManager.set_music_volume(cfg.get_value("audio", "music_volume", 0.6))
 	AudioManager.set_se_volume(cfg.get_value("audio", "se_volume", 1.0))
 	_current_window_mode = int(cfg.get_value("display", "window_mode", WINDOW_WINDOWED))
-	var w: int = int(cfg.get_value("display", "resolution_width", 1920))
-	var h: int = int(cfg.get_value("display", "resolution_height", 1080))
+	var w: int = clampi(int(cfg.get_value("display", "resolution_width", 1920)), 640, 7680)
+	var h: int = clampi(int(cfg.get_value("display", "resolution_height", 1080)), 480, 4320)
 	_current_resolution = Vector2i(w, h)
 
 
 func _apply_saved_settings() -> void:
-	master_slider.value = AudioManager.get_master_volume() * 100.0
-	music_slider.value = AudioManager.get_music_volume() * 100.0
-	se_slider.value = AudioManager.get_se_volume() * 100.0
+	master_slider.set_value_no_signal(AudioManager.get_master_volume() * 100.0)
+	music_slider.set_value_no_signal(AudioManager.get_music_volume() * 100.0)
+	se_slider.set_value_no_signal(AudioManager.get_se_volume() * 100.0)
+	master_value.text = str(int(AudioManager.get_master_volume() * 100.0)) + "%"
+	music_value.text = str(int(AudioManager.get_music_volume() * 100.0)) + "%"
+	se_value.text = str(int(AudioManager.get_se_volume() * 100.0)) + "%"
 	window_mode_option.selected = _current_window_mode
 	resolution_option.selected = _find_resolution_index(_current_resolution)
 	_update_resolution_option_enabled(_current_window_mode)
+	call_deferred("_apply_display_settings")
+
+
+func _apply_display_settings() -> void:
 	_on_window_mode_selected(_current_window_mode)
-	if _current_window_mode == WINDOW_WINDOWED:
-		DisplayServer.window_set_size(_current_resolution)
-		_center_window()
 
 
 func _find_resolution_index(res: Vector2i) -> int:

@@ -1,5 +1,0 @@
-[gd_resource type="Theme" load_steps=2 format=3 uid="uid://default_theme"]
-
-[resource]
-default_theme_item/Button/font_sizes/font_size = 20
-default_theme_item/Label/font_sizes/font_size = 20

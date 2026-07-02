@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://ppaxhqeh2j17"]
 
 [ext_resource type="Script" uid="uid://b5jbdwv6x7bay" path="res://scenes/settings_panel/settings_panel.gd" id="1"]
+[ext_resource type="LabelSettings" uid="uid://bqa7fbxrqq17n" path="res://themes/text/style_label_body.tres" id="2_body"]
+[ext_resource type="LabelSettings" path="res://themes/text/style_label_medium.tres" id="3_medium"]
+[ext_resource type="LabelSettings" uid="uid://hsapseuvjqtl" path="res://themes/text/style_label_small.tres" id="4_f2oft"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_overlay"]
 content_margin_left = 0.0
@@ -31,8 +34,10 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_overlay")
 
 [node name="CenterContainer" type="CenterContainer" parent="PanelContainer" unique_id=189357998]
 layout_mode = 0
-offset_right = 1920.0
-offset_bottom = 1080.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Panel" type="PanelContainer" parent="PanelContainer/CenterContainer" unique_id=439032609]
 custom_minimum_size = Vector2(600, 500)
@@ -47,8 +52,8 @@ theme_override_constants/separation = 8
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/outline_size = 0
-theme_override_font_sizes/font_size = 24
 text = "设置"
+label_settings = ExtResource("3_medium")
 horizontal_alignment = 1
 
 [node name="HSeparator1" type="HSeparator" parent="PanelContainer/CenterContainer/Panel/VBoxContainer" unique_id=1185104210]
@@ -60,71 +65,83 @@ theme_override_constants/separation = 4
 
 [node name="SectionLabelSound" type="Label" parent="PanelContainer/CenterContainer/Panel/VBoxContainer/SoundSection" unique_id=2137945373]
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
-text = "声音"
+text = "——声音设置——"
+label_settings = ExtResource("2_body")
 
 [node name="MasterBox" type="HBoxContainer" parent="PanelContainer/CenterContainer/Panel/VBoxContainer/SoundSection" unique_id=331080421]
 layout_mode = 2
 
 [node name="MasterLabel" type="Label" parent="PanelContainer/CenterContainer/Panel/VBoxContainer/SoundSection/MasterBox" unique_id=1116479567]
+custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 14
 text = "主音量"
+label_settings = ExtResource("4_f2oft")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="MasterSlider" type="HSlider" parent="PanelContainer/CenterContainer/Panel/VBoxContainer/SoundSection/MasterBox" unique_id=1735694697]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 4
 value = 100.0
 
 [node name="MasterValue" type="Label" parent="PanelContainer/CenterContainer/Panel/VBoxContainer/SoundSection/MasterBox" unique_id=586864469]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(40, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 14
 text = "100%"
+label_settings = ExtResource("2_body")
 
 [node name="MusicBox" type="HBoxContainer" parent="PanelContainer/CenterContainer/Panel/VBoxContainer/SoundSection" unique_id=886984396]
 layout_mode = 2
 
 [node name="MusicLabel" type="Label" parent="PanelContainer/CenterContainer/Panel/VBoxContainer/SoundSection/MusicBox" unique_id=1418150488]
+custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 14
 text = "音乐"
+label_settings = ExtResource("4_f2oft")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="MusicSlider" type="HSlider" parent="PanelContainer/CenterContainer/Panel/VBoxContainer/SoundSection/MusicBox" unique_id=1200514833]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 4
 value = 100.0
 
 [node name="MusicValue" type="Label" parent="PanelContainer/CenterContainer/Panel/VBoxContainer/SoundSection/MusicBox" unique_id=1774911447]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(40, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 14
 text = "100%"
+label_settings = ExtResource("2_body")
 
 [node name="SEBox" type="HBoxContainer" parent="PanelContainer/CenterContainer/Panel/VBoxContainer/SoundSection" unique_id=93212376]
 layout_mode = 2
 
 [node name="SELabel" type="Label" parent="PanelContainer/CenterContainer/Panel/VBoxContainer/SoundSection/SEBox" unique_id=792200675]
+custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 14
 text = "音效"
+label_settings = ExtResource("4_f2oft")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="SESlider" type="HSlider" parent="PanelContainer/CenterContainer/Panel/VBoxContainer/SoundSection/SEBox" unique_id=2050856179]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 4
 value = 100.0
 
 [node name="SEValue" type="Label" parent="PanelContainer/CenterContainer/Panel/VBoxContainer/SoundSection/SEBox" unique_id=1449761743]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(40, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 14
 text = "100%"
+label_settings = ExtResource("2_body")
 
 [node name="HSeparator2" type="HSeparator" parent="PanelContainer/CenterContainer/Panel/VBoxContainer" unique_id=1709464996]
 layout_mode = 2
@@ -135,34 +152,44 @@ theme_override_constants/separation = 4
 
 [node name="SectionLabelDisplay" type="Label" parent="PanelContainer/CenterContainer/Panel/VBoxContainer/DisplaySection" unique_id=1791353865]
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
-text = "显示"
+text = "——显示设置——"
+label_settings = ExtResource("2_body")
 
 [node name="WindowModeBox" type="HBoxContainer" parent="PanelContainer/CenterContainer/Panel/VBoxContainer/DisplaySection" unique_id=1855177999]
 layout_mode = 2
 
 [node name="WindowModeLabel" type="Label" parent="PanelContainer/CenterContainer/Panel/VBoxContainer/DisplaySection/WindowModeBox" unique_id=1896816240]
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 14
 text = "窗口模式"
+label_settings = ExtResource("4_f2oft")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="WindowModeOption" type="OptionButton" parent="PanelContainer/CenterContainer/Panel/VBoxContainer/DisplaySection/WindowModeBox" unique_id=169946192]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 40)
 layout_mode = 2
 size_flags_horizontal = 2
+theme_override_font_sizes/font_size = 32
 
 [node name="ResolutionBox" type="HBoxContainer" parent="PanelContainer/CenterContainer/Panel/VBoxContainer/DisplaySection" unique_id=521075815]
 layout_mode = 2
 
 [node name="ResolutionLabel" type="Label" parent="PanelContainer/CenterContainer/Panel/VBoxContainer/DisplaySection/ResolutionBox" unique_id=242726148]
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 14
 text = "分辨率"
+label_settings = ExtResource("4_f2oft")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="ResolutionOption" type="OptionButton" parent="PanelContainer/CenterContainer/Panel/VBoxContainer/DisplaySection/ResolutionBox" unique_id=1526923925]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 40)
 layout_mode = 2
 size_flags_horizontal = 2
+theme_override_font_sizes/font_size = 32
 
 [node name="HSeparator3" type="HSeparator" parent="PanelContainer/CenterContainer/Panel/VBoxContainer" unique_id=1779814229]
 layout_mode = 2
@@ -171,12 +198,26 @@ layout_mode = 2
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="BackToMenuBtn" type="Button" parent="PanelContainer/CenterContainer/Panel/VBoxContainer/ActionSection" unique_id=1811607135]
+[node name="CloseBtn" type="Button" parent="PanelContainer/CenterContainer/Panel/VBoxContainer/ActionSection" unique_id=917364582]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "返回"
+
+[node name="ButtonRow" type="HBoxContainer" parent="PanelContainer/CenterContainer/Panel/VBoxContainer/ActionSection" unique_id=283746519]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BackToMenuBtn" type="Button" parent="PanelContainer/CenterContainer/Panel/VBoxContainer/ActionSection/ButtonRow" unique_id=1811607135]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 32
 text = "返回主界面"
 
-[node name="QuitBtn" type="Button" parent="PanelContainer/CenterContainer/Panel/VBoxContainer/ActionSection" unique_id=1202140771]
+[node name="QuitBtn" type="Button" parent="PanelContainer/CenterContainer/Panel/VBoxContainer/ActionSection/ButtonRow" unique_id=1202140771]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 32
 text = "退出游戏"
