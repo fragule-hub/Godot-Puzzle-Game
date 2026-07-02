@@ -1,6 +1,6 @@
 [gd_scene load_steps=8 format=3 uid="uid://settings"]
 
-[ext_resource type="Script" path="res://scenes/settings/settings_ui.gd" id="1_su"]
+[ext_resource type="Script" path="res://scenes/game_config/game_config.gd" id="1_su"]
 [ext_resource type="StyleBox" path="res://themes/panels/style_panel_bg.tres" id="2_bg"]
 [ext_resource type="StyleBox" path="res://themes/buttons/style_btn_primary.tres" id="3_pri"]
 [ext_resource type="PackedScene" path="res://scenes/components/difficulty_display/difficulty_display.tscn" id="4_dd"]
@@ -8,7 +8,7 @@
 [ext_resource type="LabelSettings" path="res://themes/text/style_label_medium.tres" id="6_medium"]
 [ext_resource type="StyleBox" path="res://themes/panels/style_card_bg.tres" id="7_card"]
 
-[node name="Settings" type="Control"]
+[node name="GameConfig" type="Control"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -57,7 +57,7 @@ anchor_bottom = 1.0
 [node name="TitleLabel" type="Label" parent="CardPanel/Margin/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "设置"
+text = "配置"
 horizontal_alignment = 1
 label_settings = ExtResource("5_title")
 

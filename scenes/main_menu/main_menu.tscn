@@ -1,26 +1,29 @@
-[gd_scene load_steps=6 format=3 uid="uid://main_menu"]
+[gd_scene format=3 uid="uid://cuti4yts2wv7r"]
 
-[ext_resource type="Script" path="res://scenes/main_menu/main_menu_ui.gd" id="1_mm"]
+[ext_resource type="Script" uid="uid://duymb85xjf2ur" path="res://scenes/main_menu/main_menu_ui.gd" id="1_mm"]
 [ext_resource type="StyleBox" path="res://themes/panels/style_panel_bg.tres" id="2_bg"]
 [ext_resource type="StyleBox" path="res://themes/buttons/style_btn_primary.tres" id="3_pri"]
 [ext_resource type="LabelSettings" path="res://themes/text/style_label_title.tres" id="4_title"]
 [ext_resource type="StyleBox" path="res://themes/panels/style_card_bg.tres" id="5_card"]
 
-[node name="MainMenu" type="Control"]
+[node name="MainMenu" type="Control" unique_id=1077901829]
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("1_mm")
 
-[node name="BgPanel" type="Panel" parent="."]
+[node name="BgPanel" type="Panel" parent="." unique_id=2030121601]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_styles/panel = ExtResource("2_bg")
 
-[node name="CardPanel" type="Panel" parent="."]
+[node name="CardPanel" type="Panel" parent="." unique_id=1097472688]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 8
@@ -32,64 +35,65 @@ offset_left = -250.0
 offset_top = -220.0
 offset_right = 250.0
 offset_bottom = 220.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_styles/panel = ExtResource("5_card")
 
-[node name="Margin" type="MarginContainer" parent="CardPanel"]
+[node name="Margin" type="MarginContainer" parent="CardPanel" unique_id=1091602706]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_constants/margin_left = 40
 theme_override_constants/margin_top = 40
 theme_override_constants/margin_right = 40
 theme_override_constants/margin_bottom = 40
 
-[node name="VBox" type="VBoxContainer" parent="CardPanel/Margin"]
+[node name="VBox" type="VBoxContainer" parent="CardPanel/Margin" unique_id=213571726]
 unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+layout_mode = 2
 
-[node name="TitleLabel" type="Label" parent="CardPanel/Margin/VBox"]
+[node name="TitleLabel" type="Label" parent="CardPanel/Margin/VBox" unique_id=270962778]
 unique_name_in_owner = true
 layout_mode = 2
 text = "小游戏合集"
-horizontal_alignment = 1
 label_settings = ExtResource("4_title")
+horizontal_alignment = 1
 
-[node name="SpacerTop" type="Control" parent="CardPanel/Margin/VBox"]
-layout_mode = 2
+[node name="SpacerTop" type="Control" parent="CardPanel/Margin/VBox" unique_id=1793535474]
 custom_minimum_size = Vector2(0, 32)
-
-[node name="MemoryBtn" type="Button" parent="CardPanel/Margin/VBox"]
-unique_name_in_owner = true
 layout_mode = 2
+
+[node name="MemoryBtn" type="Button" parent="CardPanel/Margin/VBox" unique_id=790813891]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(340, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = ExtResource("3_pri")
 text = "记忆翻牌"
-theme_override_styles/normal = ExtResource("3_pri")
-theme_override_font_sizes/font_size = 32
-custom_minimum_size = Vector2(340, 64)
 
-[node name="SpacerBtn1" type="Control" parent="CardPanel/Margin/VBox"]
-layout_mode = 2
+[node name="SpacerBtn1" type="Control" parent="CardPanel/Margin/VBox" unique_id=1546096749]
 custom_minimum_size = Vector2(0, 16)
-
-[node name="LinkBtn" type="Button" parent="CardPanel/Margin/VBox"]
-unique_name_in_owner = true
 layout_mode = 2
+
+[node name="LinkBtn" type="Button" parent="CardPanel/Margin/VBox" unique_id=2140674513]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(340, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = ExtResource("3_pri")
 text = "连连看"
-theme_override_styles/normal = ExtResource("3_pri")
-theme_override_font_sizes/font_size = 32
-custom_minimum_size = Vector2(340, 64)
 
-[node name="SpacerBtn2" type="Control" parent="CardPanel/Margin/VBox"]
-layout_mode = 2
+[node name="SpacerBtn2" type="Control" parent="CardPanel/Margin/VBox" unique_id=663117840]
 custom_minimum_size = Vector2(0, 16)
-
-[node name="ExitBtn" type="Button" parent="CardPanel/Margin/VBox"]
-unique_name_in_owner = true
 layout_mode = 2
-text = "退出"
-theme_override_font_sizes/font_size = 32
+
+[node name="ExitBtn" type="Button" parent="CardPanel/Margin/VBox" unique_id=628222607]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(340, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "退出"

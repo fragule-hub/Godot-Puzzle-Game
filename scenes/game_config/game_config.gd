@@ -1,4 +1,4 @@
-class_name SettingsUI
+class_name GameConfig
 extends Control
 
 @onready var title_label: Label = %TitleLabel
@@ -10,9 +10,9 @@ extends Control
 
 func _ready() -> void:
 	if GameSettings.current_game_type == GameSettings.GameType.MEMORY:
-		title_label.text = "记忆翻牌 · 设置"
+		title_label.text = "记忆翻牌 · 配置"
 	else:
-		title_label.text = "连连看 · 设置"
+		title_label.text = "连连看 · 配置"
 	_refresh_ui()
 	low_btn.pressed.connect(func() -> void: _set_difficulty(GameSettings.Difficulty.LOW))
 	medium_btn.pressed.connect(func() -> void: _set_difficulty(GameSettings.Difficulty.MEDIUM))
