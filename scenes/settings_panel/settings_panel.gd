@@ -102,7 +102,8 @@ func _on_window_mode_selected(index: int) -> void:
 		WINDOW_BORDERLESS:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 			DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS, true)
-			_center_window()
+			DisplayServer.window_set_size(DisplayServer.screen_get_size())
+			DisplayServer.window_set_position(Vector2i(0, 0))
 		WINDOW_WINDOWED:
 			DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS, false)
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
@@ -126,8 +127,15 @@ func _update_resolution_option_enabled(window_mode: int) -> void:
 # ── 分辨率 ─────────────────────────────────────
 
 func _on_resolution_selected(index: int) -> void:
+	if _current_window_mode != WINDOW_WINDOWED:
+		return
 	_current_resolution = RESOLUTIONS[index]
 	DisplayServer.window_set_size(_current_resolution)
+	_center_window()
+
+
+func _update_resolution_option_enabled(window_mode: int) -> void:
+	resolution_option.disabled = (window_mode != WINDOW_WINDOWED)
 
 
 # ── 返回主界面 / 退出 ────────────────────────
@@ -189,8 +197,9 @@ func _apply_saved_settings() -> void:
 	resolution_option.selected = _find_resolution_index(_current_resolution)
 	_update_resolution_option_enabled(_current_window_mode)
 	_on_window_mode_selected(_current_window_mode)
-	if _current_window_mode != WINDOW_FULLSCREEN:
+	if _current_window_mode == WINDOW_WINDOWED:
 		DisplayServer.window_set_size(_current_resolution)
+		_center_window()
 
 
 func _find_resolution_index(res: Vector2i) -> int:
