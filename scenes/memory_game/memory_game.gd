@@ -84,7 +84,6 @@ func _check_match(card1: MemoryCard, card2: MemoryCard) -> void:
 		if matched_pairs == total_pairs:
 			game_won.emit()
 	else:
-		AudioManager.play_se(AudioManager.SE_FAIL)
 		# 不匹配：加入待翻回列表，1 秒后翻回
 		var pair: Dictionary = {card1=card1, card2=card2}
 		pending_pairs.append(pair)

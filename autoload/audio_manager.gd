@@ -16,7 +16,6 @@ var _fade_tween: Tween
 const SE_CLICK: String = "click"
 const SE_HOVER: String = "hover"
 const SE_SUCCESS: String = "success"
-const SE_FAIL: String = "fail"
 const SE_POOL_SIZE: int = 4
 const MIN_POOL_SIZE: int = 4
 
@@ -43,7 +42,6 @@ func _ready() -> void:
 		SE_CLICK:   load("res://assets/sound/SE/click/JDSherbert - Ultimate UI SFX Pack - Select - 2.mp3"),
 		SE_HOVER:   load("res://assets/sound/SE/hover/JDSherbert - Ultimate UI SFX Pack - Cursor - 3.mp3"),
 		SE_SUCCESS: load("res://assets/sound/SE/success/JDSherbert - Ultimate UI SFX Pack - Cancel - 1.mp3"),
-		SE_FAIL:    load("res://assets/sound/SE/fail/JDSherbert - Ultimate UI SFX Pack - Error - 1.mp3"),
 	}
 
 	# — SE 对象池 —
