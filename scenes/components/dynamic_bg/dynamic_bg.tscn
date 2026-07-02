@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://q5nbmhf5psrw"]
+
+[ext_resource type="Script" uid="uid://dio38j64viuh7" path="res://scenes/components/dynamic_bg/dynamic_bg.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://s0kge0gnhq2h" path="res://assets/background/Circuit middle 41.png" id="1_2u0j4"]
+
+[node name="DynamicBg" type="Sprite2D" unique_id=1528993518]
+modulate = Color(0.92549, 0.941176, 0.945098, 1)
+texture_repeat = 2
+texture = ExtResource("1_2u0j4")
+centered = false
+region_enabled = true
+script = ExtResource("1")

@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://cuti4yts2wv7r"]
 
 [ext_resource type="Script" uid="uid://duymb85xjf2ur" path="res://scenes/main_menu/main_menu_ui.gd" id="1_mm"]
-[ext_resource type="StyleBox" path="res://themes/panels/style_panel_bg.tres" id="2_bg"]
 [ext_resource type="StyleBox" path="res://themes/buttons/style_btn_primary.tres" id="3_pri"]
 [ext_resource type="LabelSettings" uid="uid://mbseeerneffm" path="res://themes/text/style_label_title.tres" id="4_title"]
 [ext_resource type="StyleBox" path="res://themes/panels/style_card_bg.tres" id="5_card"]
+[ext_resource type="PackedScene" uid="uid://q5nbmhf5psrw" path="res://scenes/components/dynamic_bg/dynamic_bg.tscn" id="6_bg"]
 
 [node name="MainMenu" type="Control" unique_id=1077901829]
 layout_mode = 3
@@ -15,15 +15,8 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_mm")
 
-[node name="BgPanel" type="Panel" parent="." unique_id=2030121601]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = ExtResource("2_bg")
+[node name="DynamicBg" parent="." unique_id=1692633165 instance=ExtResource("6_bg")]
+modulate = Color(0.8784314, 1, 1, 1)
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1537891834]
 layout_mode = 1

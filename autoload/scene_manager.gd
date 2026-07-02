@@ -14,8 +14,8 @@ const SCENE_PATHS: Dictionary = {
 	Scene.LINK_GAME:   "res://scenes/link_game/link_game.tscn",
 }
 
-const TRANSITION_IN_DURATION: float = 0.4
-const TRANSITION_OUT_DURATION: float = 0.4
+const TRANSITION_IN_DURATION: float = 0.3
+const TRANSITION_OUT_DURATION: float = 0.3
 const MIN_BLACK_DURATION: float = 0.2
 const TRANSITION_OVERLAY: PackedScene = preload("res://scenes/transition_overlay/transition_overlay.tscn")
 

@@ -42,7 +42,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Panel" type="PanelContainer" parent="CenterContainer" unique_id=1454187549]
-custom_minimum_size = Vector2(500, 400)
+custom_minimum_size = Vector2(800, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_card")
 
@@ -116,6 +116,25 @@ layout_mode = 2
 size_flags_horizontal = 3
 bbcode_enabled = true
 text = "[url]https://rhosgfx.itch.io/[/url]"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="CenterContainer/Panel/VBoxContainer/InfoVBox/Art" unique_id=433997907]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/Panel/VBoxContainer/InfoVBox/Art/HBoxContainer3" unique_id=960759007]
+layout_mode = 2
+text = "2bitcrook"
+
+[node name="VSeparator" type="VSeparator" parent="CenterContainer/Panel/VBoxContainer/InfoVBox/Art/HBoxContainer3" unique_id=452374129]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CenterContainer/Panel/VBoxContainer/InfoVBox/Art/HBoxContainer3" unique_id=854797202]
+layout_mode = 2
+size_flags_horizontal = 3
+bbcode_enabled = true
+text = "[url]https://2bitcrook.itch.io/[/url]"
 fit_content = true
 scroll_active = false
 autowrap_mode = 0

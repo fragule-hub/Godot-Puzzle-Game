@@ -11,6 +11,7 @@ const RESOLUTIONS: Array[Vector2i] = [
 ]
 
 const CONFIG_PATH: String = "user://settings.cfg"
+const FADE_DURATION: float = 0.2
 
 @onready var master_slider: HSlider = %MasterSlider
 @onready var music_slider: HSlider = %MusicSlider
@@ -23,15 +24,18 @@ const CONFIG_PATH: String = "user://settings.cfg"
 @onready var back_to_menu_btn: Button = %BackToMenuBtn
 @onready var quit_btn: Button = %QuitBtn
 @onready var close_btn: Button = %CloseBtn
+@onready var overlay_panel: Panel = %PanelContainer
 
 var _is_visible: bool = false
 var _current_window_mode: int = WINDOW_WINDOWED
 var _current_resolution: Vector2i = Vector2i(1920, 1080)
+var _tween: Tween
 
 
 func _ready() -> void:
-	_populate_options()
+	overlay_panel.modulate.a = 0.0
 	hide()
+	_populate_options()
 	_connect_signals()
 	_load_settings()
 	_apply_saved_settings()
@@ -64,16 +68,44 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _toggle() -> void:
-	_is_visible = not _is_visible
-	visible = _is_visible
 	if _is_visible:
+		_fade_out()
+	else:
+		_is_visible = true
 		_refresh_display()
+		_fade_in()
 
 
 func open() -> void:
 	_is_visible = true
-	visible = true
 	_refresh_display()
+	_fade_in()
+
+
+func _fade_in() -> void:
+	_kill_tween()
+	overlay_panel.modulate.a = 0.0
+	show()
+	_tween = create_tween()
+	_tween.tween_property(overlay_panel, "modulate:a", 1.0, FADE_DURATION)
+
+
+func _fade_out() -> void:
+	_kill_tween()
+	_tween = create_tween()
+	_tween.tween_property(overlay_panel, "modulate:a", 0.0, FADE_DURATION)
+	_tween.tween_callback(_on_fade_out_complete)
+
+
+func _on_fade_out_complete() -> void:
+	hide()
+	_is_visible = false
+
+
+func _kill_tween() -> void:
+	if _tween and _tween.is_valid():
+		_tween.kill()
+		_tween = null
 
 
 # ── 信号连接 ──────────────────────────────────
@@ -165,20 +197,29 @@ func _on_back_to_menu_pressed() -> void:
 	var current_scene: String = get_tree().current_scene.scene_file_path
 	if current_scene == "res://scenes/main_menu/main_menu.tscn":
 		return
-	hide()
-	_is_visible = false
-	_save_settings()
-	SceneManager.switch_to_main_menu()
+	_kill_tween()
+	_tween = create_tween()
+	_tween.tween_property(overlay_panel, "modulate:a", 0.0, FADE_DURATION)
+	_tween.tween_callback(func() -> void:
+		hide()
+		_is_visible = false
+		_save_settings()
+		SceneManager.switch_to_main_menu()
+	)
 
 
 func _on_quit_pressed() -> void:
-	_save_settings()
-	get_tree().quit()
+	_kill_tween()
+	_tween = create_tween()
+	_tween.tween_property(overlay_panel, "modulate:a", 0.0, FADE_DURATION)
+	_tween.tween_callback(func() -> void:
+		_save_settings()
+		get_tree().quit()
+	)
 
 
 func _on_close_pressed() -> void:
-	hide()
-	_is_visible = false
+	_fade_out()
 
 
 # ── 配置持久化 ────────────────────────────────

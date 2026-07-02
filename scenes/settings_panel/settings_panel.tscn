@@ -27,6 +27,7 @@ corner_radius_bottom_left = 8
 script = ExtResource("1")
 
 [node name="PanelContainer" type="Panel" parent="." unique_id=2044652522]
+unique_name_in_owner = true
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
