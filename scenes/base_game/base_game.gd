@@ -3,15 +3,14 @@ extends Node2D
 
 @warning_ignore("unused_signal")
 signal game_won()
-@warning_ignore("unused_signal")
-signal move_made()
+
 signal selection_changed(item: BaseClickableItem)
 
 @onready var game_board: Node2D = %GameBoard
 @onready var game_hud: GameHUD = %GameHUD
 @onready var selection_border: SelectionBorder = %SelectionBorder
 
-# ⚠️ 类型必须与 GameSettings.Difficulty 枚举一致，不能用字符串"中"
+# ⚠️ 类型必须与 GameSettings.Difficulty 枚举一致
 var difficulty: GameSettings.Difficulty = GameSettings.Difficulty.MEDIUM
 var items: Array[BaseClickableItem] = []
 var is_game_active: bool = false

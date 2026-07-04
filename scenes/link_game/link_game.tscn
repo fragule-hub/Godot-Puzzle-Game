@@ -7,7 +7,7 @@
 [node name="LinkGame" unique_id=1777079196 instance=ExtResource("1_fyahw")]
 script = ExtResource("2_lg")
 
-[node name="PathLine" type="Line2D" parent="."]
+[node name="PathLine" type="Line2D" parent="." index="2" unique_id=1432621986]
 unique_name_in_owner = true
 visible = false
 width = 3.0
