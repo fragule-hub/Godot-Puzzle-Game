@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bba1xal5x028g" path="res://scenes/base_game/base_game.gd" id="1_base"]
 [ext_resource type="PackedScene" uid="uid://cgclh7747muyj" path="res://scenes/components/game_hud/game_hud.tscn" id="2_hud"]
-[ext_resource type="PackedScene" path="res://scenes/components/selection_border/selection_border.tscn" id="3_border"]
+[ext_resource type="PackedScene" uid="uid://ciexl8h40l5yk" path="res://scenes/components/selection_border/selection_border.tscn" id="3_border"]
 
 [node name="BaseGame" type="Node2D" unique_id=1777079196]
 script = ExtResource("1_base")

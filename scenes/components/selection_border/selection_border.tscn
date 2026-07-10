@@ -1,11 +1,10 @@
-[gd_scene load_steps=3 format=3 uid="uid://selection_border"]
+[gd_scene format=3 uid="uid://ciexl8h40l5yk"]
 
-[ext_resource type="Script" path="res://scenes/components/selection_border/selection_border.gd" id="1_sb"]
+[ext_resource type="Script" uid="uid://b0wyb2k3bpd0y" path="res://scenes/components/selection_border/selection_border.gd" id="1_sb"]
 [ext_resource type="StyleBox" path="res://themes/panels/style_selection_border.tres" id="2_style"]
 
-[node name="SelectionBorder" type="Panel"]
-script = ExtResource("1_sb")
-theme_override_styles/panel = ExtResource("2_style")
-mouse_filter = 2
+[node name="SelectionBorder" type="Panel" unique_id=1963125773]
 visible = false
-anchors_preset = 0
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("2_style")
+script = ExtResource("1_sb")
